@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Material Estimator</title>
+    <!-- CSS: 使用 Tailwind CDN，唔使裝嘢都可以整到好 Neat -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-6">
+
+    <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md">
+        <h1 class="text-2xl font-bold text-gray-800 mb-6 text-center">Material Estimator</h1>
+        
+        <div class="space-y-4">
+            <!-- HTML: Input Boxes -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Wall Length (m)</label>
+                <input type="number" id="length" placeholder="Enter length" 
+                    class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-black focus:border-black outline-none">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Wall Height (m)</label>
+                <input type="number" id="height" placeholder="Enter height" 
+                    class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-black focus:border-black outline-none">
+            </div>
+
+            <!-- HTML: The Button -->
+            <button id="calcBtn" 
+                class="w-full bg-black text-white py-3 rounded-md font-semibold hover:bg-gray-800 transition duration-200">
+                Calculate Area
+            </button>
+        </div>
+
+        <!-- Result Display -->
+        <div id="resultContainer" class="hidden mt-6 p-4 bg-gray-50 rounded-lg border-t-4 border-black text-center">
+            <p class="text-gray-500 text-sm uppercase tracking-wider">Total Area</p>
+            <p class="text-3xl font-bold text-gray-900"><span id="areaResult">0</span> m²</p>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript (The Magic): 監聽 Click 事件
+        const btn = document.getElementById('calcBtn');
+        const lengthInput = document.getElementById('length');
+        const heightInput = document.getElementById('height');
+        const resultContainer = document.getElementById('resultContainer');
+        const areaResult = document.getElementById('areaResult');
+
+        btn.addEventListener('click', function() {
+            // 攞數字
+            const length = parseFloat(lengthInput.value);
+            const height = parseFloat(heightInput.value);
+
+            // 乘埋佢 (Length * Height)
+            if (!isNaN(length) && !isNaN(height)) {
+                const area = length * height;
+                
+                // 顯示結果
+                areaResult.innerText = area.toFixed(2);
+                resultContainer.classList.remove('hidden');
+            } else {
+                alert("請輸入正確數字！Please enter valid numbers.");
+            }
+        });
+    </script>
+</body>    
+</html>
