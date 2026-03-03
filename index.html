@@ -4,8 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Material Estimator</title>
-    <!-- CSS: 使用 Tailwind CDN，唔使裝嘢都可以整到好 Neat -->
-    <script src="https://cdn.tailwindcss.com"></script>
+     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-100 min-h-screen flex items-center justify-center p-6">
 
@@ -41,7 +40,6 @@
     </div>
 
     <script>
-        // JavaScript (The Magic): 監聽 Click 事件
         const btn = document.getElementById('calcBtn');
         const lengthInput = document.getElementById('length');
         const heightInput = document.getElementById('height');
@@ -49,15 +47,12 @@
         const areaResult = document.getElementById('areaResult');
 
         btn.addEventListener('click', function() {
-            // 攞數字
             const length = parseFloat(lengthInput.value);
             const height = parseFloat(heightInput.value);
 
-            // 乘埋佢 (Length * Height)
             if (!isNaN(length) && !isNaN(height)) {
                 const area = length * height;
                 
-                // 顯示結果
                 areaResult.innerText = area.toFixed(2);
                 resultContainer.classList.remove('hidden');
             } else {
